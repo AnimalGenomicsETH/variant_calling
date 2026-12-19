@@ -1,0 +1,51 @@
+# Shared multi-species reference genome registry (NAS group drive).
+# Select a reference in Snakemake via `--config ref=<KEY>`.
+#
+# Rules:
+#   - Primary assembly + MT only (no alternate haplotypes; unsupported by minibwa).
+#   - Never overwrite an assembly in place; add a new versioned directory & key instead.
+#   - For non-numeric contig names (e.g., RefSeq NC_... or GenBank OU_... accessions),
+#     provide an explicit `autosomes: [...]` list instead of (or overriding) `autosome_regex`.
+
+cram_cache: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/cram_cache/%2s/%2s/%s
+
+references:
+  BTA_ARS-UCD2.0:
+    species: Bos taurus
+    taxon_code: BTA
+    assembly: ARS-UCD2.0
+    fasta: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/BTA/ARS-UCD2.0/ARS-UCD2.0.fa
+    minibwa_index: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/BTA/ARS-UCD2.0/indexes/minibwa/ARS-UCD2.0
+    bwamem2_index: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/BTA/ARS-UCD2.0/indexes/bwamem2/ARS-UCD2.0.fa
+    autosome_regex: "^([1-9]|1[0-9]|2[0-9])$"
+    x_chrom: "X"
+    y_chrom: "Y"
+    mt_chrom: "MT"
+
+  SSC_Sscrofa11.1:
+    species: Sus scrofa
+    taxon_code: SSC
+    assembly: Sscrofa11.1
+    fasta: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/SSC/Sscrofa11.1/Sscrofa11.1.fa
+    minibwa_index: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/SSC/Sscrofa11.1/indexes/minibwa/Sscrofa11.1
+    bwamem2_index: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/SSC/Sscrofa11.1/indexes/bwamem2/Sscrofa11.1.fa
+    autosome_regex: "^([1-9]|1[0-8])$"
+    x_chrom: "X"
+    y_chrom: "Y"
+    mt_chrom: "MT"
+
+  CEL_mCerEla1.1:
+    species: Cervus elaphus
+    taxon_code: CEL
+    assembly: mCerEla1.1
+    fasta: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/CEL/mCerEla1.1/mCerEla1.1.fa
+    minibwa_index: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/CEL/mCerEla1.1/indexes/minibwa/mCerEla1.1
+    bwamem2_index: /nfs/hest.nas.ethz.ch/fs1201/green_groups_tg_public/data/references/CEL/mCerEla1.1/indexes/bwamem2/mCerEla1.1.fa
+    # Replace with an explicit `autosomes: [...]` list if using RefSeq/GenBank accessions:
+    # autosomes:
+    #   - NC_057810.1
+    #   - NC_057811.1
+    autosome_regex: "^(SUPER_)?([1-9]|[12][0-9]|3[0-3])$"
+    x_chrom: "X,SUPER_X"
+    y_chrom: "Y,SUPER_Y"
+    mt_chrom: "MT"
